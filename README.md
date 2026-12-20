@@ -110,19 +110,8 @@ Instalaci obstarává skript `Linux/install.sh`, který umí dva režimy:
 
 Uživatelský režim nepotřebuje práva správce a aktualizace systému ho nepřepíšou. X11 (Xorg) ale uživatelský adresář nenačítá, proto pro X11 relace slouží systémový režim. Pokud nevíte, jakou relaci máte, zjistíte to příkazem `echo $XDG_SESSION_TYPE`.
 
-1. Stáhněte repozitář a přejděte do složky `Linux`:
-
-   ```bash
-   git clone https://github.com/milbub/czenglish-keybord-layout.git
-   cd czenglish-keybord-layout/Linux
-   ```
-
-2. Spusťte instalaci (uživatelskou, případně systémovou s `sudo` a `--system`):
-
-   ```bash
-   ./install.sh
-   ```
-
+1. Stáhněte repozitář a přejděte do složky `Linux`.
+2. Spusťte instalaci (uživatelskou, případně systémovou s `sudo` a `--system`).
 3. Odhlaste se a znovu přihlaste.
 4. Přidejte rozložení `Česko-anglická (QWERTZ)`:
     - **GNOME**: `Nastavení > Klávesnice > Vstupní zdroje > Přidat vstupní zdroj > Čeština`,
@@ -136,7 +125,6 @@ Poznámky:
 - Odinstalace: `./install.sh --uninstall`, případně `sudo ./install.sh --uninstall --system`. Rozložení pak odeberte i v nastavení prostředí.
 - Systémová instalace zapisuje registraci rozložení do souborů balíčku `xkb-data`. Ten se v Debianu aktualizuje prakticky jen při přechodu na novou verzi distribuce. Po takové aktualizaci rozložení ze seznamu zmizí, stačí znovu spustit `sudo ./install.sh --system`. Uživatelské instalace se to netýká.
 - Pokud ještě nemáte adresář `~/.config/xkb`, jde uživatelská instalace provést i ručně příkazem `cp -r Linux/xkb ~/.config/`.
-- Skript `Linux/test_layout.py` ověří, že nainstalované rozložení dává stejné znaky jako Windows varianta: `python3 Linux/test_layout.py`.
 
 ## Soubory v repozitáři
 
