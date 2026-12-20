@@ -75,7 +75,7 @@ Projekt obsahuje tři samostatné varianty stejné myšlenky:
 
 ## Instalace ve Windows
 
-Hotový instalační balíček je ve složce `Win/csen/`.
+Hotový instalační balíček je ve složce `Win/csen/`. Funguje na Windows 2000 a novějších, 32bitových i 64bitových.
 
 1. Otevřete složku `Win/csen`.
 2. Spusťte `setup.exe`.
