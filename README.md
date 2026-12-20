@@ -67,15 +67,16 @@ Oproti americkému US QWERTY se naopak zachovává český základ pro psaní te
 
 # Obsah projektu
 
-Projekt obsahuje tři samostatné varianty stejné myšlenky:
+Projekt obsahuje čtyři samostatné varianty stejné myšlenky:
 
 - Windows varianta je definovaná v souboru `Win/csen.klc` a byla vytvořena v Microsoft Keyboard Layout Creator.
+- Windows 95/98/Me varianta je ve složce `Win9x/`; vzniká převodem `Win/csen.klc` nástrojem [klc2kbd](https://github.com/BulbulatorMacher/klc2kbd).
 - macOS varianta je uložená jako bundle `Mac/CSEN.bundle`; samotný soubor `.keylayout` byl vytvořen a upravován v nástroji Ukelele.
 - Linux varianta je XKB rozložení `csen` ve složce `Linux/`; mapování znaků odpovídá Windows variantě.
 
 ## Instalace ve Windows
 
-Hotový instalační balíček je ve složce `Win/csen/`. Funguje na Windows 2000 a novějších, 32bitových i 64bitových.
+Hotový instalační balíček je ve složce `Win/csen/`. Funguje na Windows 2000 a novějších, 32bitových i 64bitových. Pro Windows 95, 98 a Me je samostatná verze, viz další kapitola.
 
 1. Otevřete složku `Win/csen`.
 2. Spusťte `setup.exe`.
@@ -84,6 +85,17 @@ Hotový instalační balíček je ve složce `Win/csen/`. Funguje na Windows 200
 5. Pokud se nové rozložení neobjeví hned, odhlaste se a přihlaste znovu, případně restartujte počítač.
 
 Pokud by z nějakého důvodu nešlo použít `setup.exe`, ve stejné složce jsou i odpovídající `.msi` balíčky pro jednotlivé architektury.
+
+## Instalace ve Windows 95/98/Me
+
+Verze pro Windows 95, 98 a Me je ve složce `Win9x/`. Oproti ostatním variantám v ní chybí znaky `−` (AltGr + `=`) a `€` (AltGr + `E`). Windows 9x neznají Unicode, proto rozložení správně funguje jen v české (středoevropské) verzi Windows. Na skutečných Windows 9x zatím nebylo vyzkoušené.
+
+1. Zkopírujte soubory `KBDCSEN.KBD`, `CSEN.REG` a `INSTALUJ.BAT` ze složky `Win9x` na počítač s Windows 9x, například na disketu.
+2. Spusťte `INSTALUJ.BAT`. Ten zkopíruje `KBDCSEN.KBD` do `C:\WINDOWS\SYSTEM` a zapíše rozložení do registru. Ručně uděláte totéž zkopírováním souboru a poklepáním na `CSEN.REG`.
+3. Restartujte Windows.
+4. V `Ovládací panely > Klávesnice > Jazyk` vyberte češtinu, klikněte na `Vlastnosti` a zvolte rozložení `Česko-anglická (QWERTZ)`.
+
+Odinstalace: v Ovládacích panelech vraťte původní rozložení, v editoru registru smažte klíč `HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\Keyboard Layouts\00CE0405` a smažte soubor `C:\WINDOWS\SYSTEM\KBDCSEN.KBD`.
 
 ## Instalace v macOS
 
@@ -130,6 +142,8 @@ Poznámky:
 
 - `Win/csen.klc` je zdrojová definice pro Windows.
 - `Win/csen/` obsahuje hotový instalační balíček pro Windows.
+- `Win9x/KBDCSEN.KBD` je rozložení pro Windows 95/98/Me, `Win9x/CSEN.REG` a `Win9x/INSTALUJ.BAT` slouží k jeho instalaci.
+- `Win9x/build.py` vytváří verzi pro Windows 95/98/Me z `Win/csen.klc`.
 - `Mac/CSEN.bundle` obsahuje hotové rozložení pro macOS.
 - `Linux/xkb/symbols/csen` je definice rozložení pro Linux (XKB).
 - `Linux/xkb/rules/evdev.xml` registruje rozložení, aby ho nabízelo nastavení prostředí.

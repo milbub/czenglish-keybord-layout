@@ -1,0 +1,5 @@
+# Soubory pro Windows 9x: konce řádků (CRLF) a kódování (CP1250) se ukládají
+# přesně tak, jak je vygeneroval Win9x/build.py, bez jakékoli konverze.
+Win9x/*.REG -text
+Win9x/*.BAT -text
+Win9x/*.KBD binary
