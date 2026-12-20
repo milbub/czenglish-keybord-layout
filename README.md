@@ -1,6 +1,6 @@
 # "Czenglish" rozložení klávesnice
 
-Moje vlastní rozložení klávesnice pro Windows a macOS. Vzniklo na základě situací, kdy člověk střídá češtinu, angličtinu a technický zápis, ale nechce mezi tím neustále přepínat. Zároveň jsem od malička zvyklý na rozložení QWERTZ ve smyslu polohy Z a Y, snahu o přeučení se na QWERTY jsem jednou pro vždy vzdal, nejsem toho schopen, i když se jedná jen o dvě hloupé klávesy.
+Moje vlastní rozložení klávesnice pro Windows, macOS a Linux. Vzniklo na základě situací, kdy člověk střídá češtinu, angličtinu a technický zápis, ale nechce mezi tím neustále přepínat. Zároveň jsem od malička zvyklý na rozložení QWERTZ ve smyslu polohy Z a Y, snahu o přeučení se na QWERTY jsem jednou pro vždy vzdal, nejsem toho schopen, i když se jedná jen o dvě hloupé klávesy.
 
 ## Základní myšlenka
 
@@ -28,7 +28,7 @@ Samotné rozložení je poskládané takto:
 
 ## Náhled rozložení
 
-Níže jsou přiložené náhledy z Windows varianty. Logika rozložení je stejná i pro macOS.
+Níže jsou přiložené náhledy z Windows varianty. Logika rozložení je stejná i pro macOS a Linux.
 
 <figure style="text-align: center;">
     <figcaption>Obr. 1: Základní vrstva</figcaption>
@@ -67,10 +67,11 @@ Oproti americkému US QWERTY se naopak zachovává český základ pro psaní te
 
 # Obsah projektu
 
-Projekt obsahuje dvě samostatné varianty stejné myšlenky:
+Projekt obsahuje tři samostatné varianty stejné myšlenky:
 
 - Windows varianta je definovaná v souboru `Win/csen.klc` a byla vytvořena v Microsoft Keyboard Layout Creator.
 - macOS varianta je uložená jako bundle `Mac/CSEN.bundle`; samotný soubor `.keylayout` byl vytvořen a upravován v nástroji Ukelele.
+- Linux varianta je XKB rozložení `csen` ve složce `Linux/`; mapování znaků odpovídá Windows variantě.
 
 ## Instalace ve Windows
 
@@ -96,11 +97,56 @@ Varianta pro macOS je v repozitáři uložená jako hotový bundle vytvořený v
 
 Pokud si chcete rozložení pro macOS prohlédnout nebo upravit, otevřete příslušný `.keylayout` soubor v Ukelele a z něj znovu vyexportujte bundle.
 
+## Instalace v Linuxu
+
+Linuxová varianta je standardní XKB rozložení s názvem `csen`, takže nepotřebuje žádné další programy a funguje v X11 i ve Waylandu. Je odzkoušená na Debianu 13 (Trixie). Měla by fungovat i v ostatních distribucích s balíčkem `xkb-data` / `xkeyboard-config`, například v Ubuntu nebo Fedoře.
+
+Instalaci obstarává skript `Linux/install.sh`, který umí dva režimy:
+
+| Režim | Příkaz | Kam instaluje | Kdy použít |
+|---|---|---|---|
+| uživatelský (doporučený) | `./install.sh` | `~/.config/xkb` | relace ve Waylandu: GNOME (výchozí v Debianu 13), KDE Plasma 6.1+, Sway apod. |
+| systémový | `sudo ./install.sh --system` | `/usr/share/X11/xkb` | relace v X11 (Xfce, Cinnamon, MATE, LXQt, GNOME na Xorg) nebo pro všechny uživatele systému |
+
+Uživatelský režim nepotřebuje práva správce a aktualizace systému ho nepřepíšou. X11 (Xorg) ale uživatelský adresář nenačítá, proto pro X11 relace slouží systémový režim. Pokud nevíte, jakou relaci máte, zjistíte to příkazem `echo $XDG_SESSION_TYPE`.
+
+1. Stáhněte repozitář a přejděte do složky `Linux`:
+
+   ```bash
+   git clone https://github.com/milbub/czenglish-keybord-layout.git
+   cd czenglish-keybord-layout/Linux
+   ```
+
+2. Spusťte instalaci (uživatelskou, případně systémovou s `sudo` a `--system`):
+
+   ```bash
+   ./install.sh
+   ```
+
+3. Odhlaste se a znovu přihlaste.
+4. Přidejte rozložení `Česko-anglická (QWERTZ)`:
+    - **GNOME**: `Nastavení > Klávesnice > Vstupní zdroje > Přidat vstupní zdroj > Čeština`,
+    - **KDE Plasma**: `Systémová nastavení > Klávesnice > Rozvržení > Přidat rozvržení`,
+    - **Xfce**: `Nastavení > Klávesnice > Rozložení > Přidat` (nejdřív vypněte používání výchozího nastavení systému),
+    - **Sway**: do konfigurace přidejte `input type:keyboard xkb_layout csen`.
+5. V GNOME se mezi rozloženími přepíná zkratkou `Super + Mezerník`, v ostatních prostředích podle jejich nastavení. Roli AltGr/Option plní pravý `Alt`.
+
+Poznámky:
+
+- Odinstalace: `./install.sh --uninstall`, případně `sudo ./install.sh --uninstall --system`. Rozložení pak odeberte i v nastavení prostředí.
+- Systémová instalace zapisuje registraci rozložení do souborů balíčku `xkb-data`. Ten se v Debianu aktualizuje prakticky jen při přechodu na novou verzi distribuce. Po takové aktualizaci rozložení ze seznamu zmizí, stačí znovu spustit `sudo ./install.sh --system`. Uživatelské instalace se to netýká.
+- Pokud ještě nemáte adresář `~/.config/xkb`, jde uživatelská instalace provést i ručně příkazem `cp -r Linux/xkb ~/.config/`.
+- Skript `Linux/test_layout.py` ověří, že nainstalované rozložení dává stejné znaky jako Windows varianta: `python3 Linux/test_layout.py`.
+
 ## Soubory v repozitáři
 
 - `Win/csen.klc` je zdrojová definice pro Windows.
 - `Win/csen/` obsahuje hotový instalační balíček pro Windows.
 - `Mac/CSEN.bundle` obsahuje hotové rozložení pro macOS.
+- `Linux/xkb/symbols/csen` je definice rozložení pro Linux (XKB).
+- `Linux/xkb/rules/evdev.xml` registruje rozložení, aby ho nabízelo nastavení prostředí.
+- `Linux/install.sh` je instalační skript pro Linux.
+- `Linux/test_layout.py` ověřuje linuxové rozložení proti `Win/csen.klc`.
 
 # Pro koho to dává smysl (podle AI)
 

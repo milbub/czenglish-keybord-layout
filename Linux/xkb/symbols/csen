@@ -1,0 +1,83 @@
+// "Czenglish" – česko-anglické rozložení klávesnice (QWERTZ) pro XKB.
+//
+// Linuxová varianta rozložení z Win/csen.klc (Windows) a Mac/CSEN.bundle
+// (macOS). Zdrojem pravdy pro mapování znaků je Win/csen.klc.
+//
+// Úrovně:  1 = základ,  2 = Shift,  3 = AltGr,  4 = Shift+AltGr
+//
+// Caps Lock: písmena a čísla v horní řadě se chovají jako ve Windows –
+// Caps Lock dává velká písmena včetně Ě Š Č Ř Ž Ý Á Í É, Shift dál dává
+// číslice. Zajišťuje to standardní převod na velká písmena v XKB, protože
+// typ těchto kláves modifikátor Lock nespotřebovává (stejně jako systémový "cz").
+//
+// Sekce musí být "default": libxkbcommon < 1.9 (Debian 13 má 1.7)
+// jinak nenajde layout v uživatelském adresáři ~/.config/xkb.
+
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+
+    name[Group1] = "Česko-anglická (QWERTZ)";
+
+    // Řada s číslicemi: základ = česká diakritika, Shift = číslice,
+    // AltGr = symboly jako na US klávesnici.
+    key <TLDE> {[     grave, asciitilde,      degree,    NoSymbol ]};
+    key <AE01> {[    exclam,          1,      exclam,    NoSymbol ]};
+    key <AE02> {[    ecaron,          2,          at,    NoSymbol ]};
+    key <AE03> {[    scaron,          3,  numbersign,    NoSymbol ]};
+    key <AE04> {[    ccaron,          4,      dollar,    NoSymbol ]};
+    key <AE05> {[    rcaron,          5,     percent,    NoSymbol ]};
+    key <AE06> {[    zcaron,          6, asciicircum,    NoSymbol ]};
+    key <AE07> {[    yacute,          7,   ampersand,    NoSymbol ]};
+    key <AE08> {[    aacute,          8,    asterisk,    NoSymbol ]};
+    key <AE09> {[    iacute,          9,   parenleft,    NoSymbol ]};
+    key <AE10> {[    eacute,          0,  parenright,    NoSymbol ]};
+    key <AE11> {[     minus, underscore,      endash,    NoSymbol ]};
+    key <AE12> {[     equal,       plus,       U2212,    NoSymbol ]};  // U+2212 MINUS SIGN
+
+    // Horní písmenná řada (QWERTZ).
+    key <AD01> {[         q,          Q ]};
+    key <AD02> {[         w,          W ]};
+    key <AD03> {[         e,          E,    EuroSign,    NoSymbol ]};
+    key <AD04> {[         r,          R ]};
+    key <AD05> {[         t,          T,      tcaron,      Tcaron ]};
+    key <AD06> {[         z,          Z ]};
+    key <AD07> {[         u,          U ]};
+    key <AD08> {[         i,          I ]};
+    key <AD09> {[         o,          O,      oacute,      Oacute ]};
+    key <AD10> {[         p,          P ]};
+    key <AD11> {[ bracketleft,  braceleft,    uacute,      Uacute ]};
+    key <AD12> {[ bracketright, braceright,   multiply,    NoSymbol ]};
+
+    // Prostřední písmenná řada.
+    key <AC01> {[         a,          A ]};
+    key <AC02> {[         s,          S ]};
+    key <AC03> {[         d,          D,      dcaron,      Dcaron ]};
+    key <AC04> {[         f,          F ]};
+    key <AC05> {[         g,          G ]};
+    key <AC06> {[         h,          H ]};
+    key <AC07> {[         j,          J ]};
+    key <AC08> {[         k,          K ]};
+    key <AC09> {[         l,          L ]};
+    key <AC10> {[ semicolon,      colon,       uring,       Uring ]};
+    key <AC11> {[ apostrophe,  quotedbl ]};
+    key <BKSL> {[ backslash,        bar ]};
+
+    // Spodní písmenná řada; <LSGT> je klávesa vedle levého Shiftu na ISO klávesnicích.
+    key <LSGT> {[ backslash,        bar ]};
+    key <AB01> {[         y,          Y ]};
+    key <AB02> {[         x,          X ]};
+    key <AB03> {[         c,          C ]};
+    key <AB04> {[         v,          V ]};
+    key <AB05> {[         b,          B ]};
+    key <AB06> {[         n,          N,      ncaron,      Ncaron ]};
+    key <AB07> {[         m,          M ]};
+    key <AB08> {[     comma,       less ]};
+    key <AB09> {[    period,    greater ]};
+    key <AB10> {[     slash,   question ]};
+
+    // Desetinná čárka na numerické klávesnici (jako ve Windows variantě).
+    include "kpdl(commaoss)"
+
+    // Pravý Alt funguje jako AltGr.
+    include "level3(ralt_switch)"
+};

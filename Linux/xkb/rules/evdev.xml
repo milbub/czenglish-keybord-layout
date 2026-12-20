@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xkbConfigRegistry SYSTEM "xkb.dtd">
+<!--
+  Registrace layoutu "csen", aby ho nabízela nastavení prostředí (GNOME, KDE…).
+  install.sh odsud bere blok mezi značkami csen:begin a csen:end a vkládá ho
+  do existujících evdev.xml/base.xml, proto značky neměňte.
+-->
+<xkbConfigRegistry version="1.1">
+  <modelList/>
+  <layoutList>
+    <!-- csen:begin -->
+    <layout>
+      <configItem>
+        <name>csen</name>
+        <shortDescription>csen</shortDescription>
+        <description>Česko-anglická (QWERTZ)</description>
+        <countryList>
+          <iso3166Id>CZ</iso3166Id>
+        </countryList>
+        <languageList>
+          <iso639Id>ces</iso639Id>
+        </languageList>
+      </configItem>
+    </layout>
+    <!-- csen:end -->
+  </layoutList>
+  <optionList/>
+</xkbConfigRegistry>
